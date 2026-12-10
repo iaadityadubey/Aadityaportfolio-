@@ -77,6 +77,9 @@
         const pos = scrollY + 160; let k = 0;
         links.forEach((a, m) => { if (docY(+a.dataset.y) <= pos) k = m; });
         links.forEach((a, m) => a.classList.toggle('active', m === k));
+        // like the Figma file: the menu disappears before the footer comes in
+        const foot = document.querySelector('.footer');
+        if (foot) nav.classList.toggle('side-gone', foot.getBoundingClientRect().top < nav.getBoundingClientRect().bottom + 220);
       };
       setScale(); spy();
       addEventListener('resize', () => { setScale(); spy(); }, { signal: sig });
