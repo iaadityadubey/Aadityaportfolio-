@@ -148,3 +148,21 @@ img { display: block; max-width: 100%; }
 .side-top { display: inline-block; margin-top: 18px; font-size: 14px; text-decoration: none; color: #111; }
 .side-top:hover { color: var(--red); }
 @media (max-width: 1023px) { .side-wrap { display: none; } }
+
+/* ---------- case study tiles: fade-in + carousels ---------- */
+.cs-tiles { display: flex; flex-direction: column; }
+.tile { position: relative; width: 100%; }
+.tile > img { width: 100%; height: 100%; }
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+.carousel { position: absolute; overflow: hidden; outline: none; cursor: pointer; }
+.car-hero { border-radius: calc(20px * var(--s, 1)); }
+.carousel:focus-visible { box-shadow: 0 0 0 3px var(--red); }
+.car-track { display: flex; height: 100%; transition: transform .6s cubic-bezier(.2,.8,.2,1); touch-action: pan-y; }
+.car-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.car-inner .car-track { display: block; position: relative; transition: none; }
+.car-inner .car-track img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.car-inner .car-track img.on { opacity: 1; }
+.car-btn { position: absolute; background: transparent; border: 0; border-radius: 50%; cursor: pointer; z-index: 3; }
+.car-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .car-track, .car-inner .car-track img { transition: none; } }
