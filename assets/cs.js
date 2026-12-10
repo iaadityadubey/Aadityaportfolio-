@@ -78,8 +78,12 @@
         links.forEach((a, m) => { if (docY(+a.dataset.y) <= pos) k = m; });
         links.forEach((a, m) => a.classList.toggle('active', m === k));
         // like the Figma file: the menu disappears before the footer comes in
+        // gone before "More Projects" (or the footer on pages without it)
+        const navBottom = nav.getBoundingClientRect().bottom;
+        const stopTop = docY(+nav.dataset.stop) - scrollY;
         const foot = document.querySelector('.footer');
-        if (foot) nav.classList.toggle('side-gone', foot.getBoundingClientRect().top < nav.getBoundingClientRect().bottom + 220);
+        const footTop = foot ? foot.getBoundingClientRect().top : Infinity;
+        nav.classList.toggle('side-gone', stopTop < innerHeight * 0.85 || footTop - 220 < navBottom + 60);
       };
       setScale(); spy();
       addEventListener('resize', () => { setScale(); spy(); }, { signal: sig });
