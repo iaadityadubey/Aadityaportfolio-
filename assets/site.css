@@ -132,3 +132,19 @@ img { display: block; max-width: 100%; }
   .hero-inner { top: 76px; }
   .sticky { top: 76px; }
 }
+
+/* ---------- case study side menu (sticky, scroll-spy) ---------- */
+.side-wrap { position: absolute; z-index: 5; pointer-events: none; }
+.side { position: sticky; top: 140px; pointer-events: auto; zoom: var(--s, 1); }
+.side-label { font-size: 16px; line-height: 1.4; color: #8a8782; margin-bottom: 20px; }
+.side-v2 .side-label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6f6c67; margin-bottom: 18px; }
+.side-list { display: flex; flex-direction: column; border-left: 2px solid #e4e0da; }
+.side-list a { display: block; padding: 8px 0 8px 16px; margin-left: -2px; border-left: 2px solid transparent; text-decoration: none;
+  font-size: 16px; line-height: 21px; color: #6f6c67; transition: color .2s, border-color .2s; }
+.side-old .side-list a { padding: 8px 0 8px 18px; }
+.side-list a:hover { color: #111; }
+.side-old .side-list a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.side-v2 .side-list a.active { color: #111; border-left-color: var(--accent); font-weight: 600; }
+.side-top { display: inline-block; margin-top: 18px; font-size: 14px; text-decoration: none; color: #111; }
+.side-top:hover { color: var(--red); }
+@media (max-width: 1023px) { .side-wrap { display: none; } }
