@@ -22,8 +22,20 @@
       imgs.forEach((im, j) => { if (Math.abs(j - i) <= 1) im.loading = 'eager'; });
     };
     go(0);
-    btns.forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); go(i + (b.dataset.dir === 'next' ? 1 : -1)); }));
-    if (!fade) car.addEventListener('click', () => { if (!moved) go(i + 1); });
+    // autoplay: every 4s while visible; pauses on hover/focus and after manual use
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null, visible = false, hold = false;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (!reduce && visible && !hold && !document.hidden) timer = setInterval(() => go(i + 1), 4000); };
+    const restart = () => { start(); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }, { threshold: 0.4 }).observe(car);
+    car.addEventListener('mouseenter', () => { hold = true; stop(); });
+    car.addEventListener('mouseleave', () => { hold = false; start(); });
+    car.addEventListener('focusin', () => { hold = true; stop(); });
+    car.addEventListener('focusout', () => { hold = false; start(); });
+    document.addEventListener('visibilitychange', start);
+    btns.forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); go(i + (b.dataset.dir === 'next' ? 1 : -1)); restart(); }));
+    if (!fade) car.addEventListener('click', () => { if (!moved) { go(i + 1); restart(); } });
     car.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
@@ -34,7 +46,7 @@
     car.addEventListener('pointerup', (e) => {
       if (x0 === null) return;
       const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { moved = true; go(i + (dx < 0 ? 1 : -1)); setTimeout(() => (moved = false), 0); }
+      if (Math.abs(dx) > 40) { moved = true; go(i + (dx < 0 ? 1 : -1)); restart(); setTimeout(() => (moved = false), 0); }
     });
   });
 })();
