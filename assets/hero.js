@@ -21,3 +21,36 @@
   addEventListener('scroll', () => { target = scrollY; }, { passive: true });
   render(current); requestAnimationFrame(tick);
 })();
+
+// "Powered by caffeine…" line: each word turns red one by one as you scroll through it.
+(() => {
+  const p = document.querySelector('.powered p');
+  if (!p) return;
+  const words = [];
+  [...p.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((t) => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.append(t); return; }
+        const s = document.createElement('span'); s.className = 'pw'; s.textContent = t; frag.append(s); words.push(s);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) { n.classList.add('pw'); words.unshift(n); }
+  });
+  const sec = p.closest('.powered');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let last = -1;
+  const update = () => {
+    const r = p.getBoundingClientRect(), vh = innerHeight;
+    // starts when the line enters the lower part of the screen, done when it reaches the upper third
+    const prog = clamp((vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.3 + r.height * 0.5));
+    const k = Math.round(prog * words.length);
+    if (k === last) return; last = k;
+    words.forEach((w, i) => w.classList.toggle('on', i < k));
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { words.forEach((w) => w.classList.add('on')); return; }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();

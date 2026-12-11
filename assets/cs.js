@@ -96,6 +96,7 @@
       const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
       const top = (el) => el.getBoundingClientRect().top + scrollY;
       const offset = () => 150;
+      const stop = root.querySelector('[data-cs-stop]');
       side.querySelectorAll('a[href^="#"]').forEach((a) => on(a, 'click', (e) => {
         e.preventDefault();
         const id = a.getAttribute('href').slice(1);
@@ -114,6 +115,8 @@
         const pos = scrollY + offset() + 40; let k = 0;
         targets.forEach((t, m) => { if (t && top(t) <= pos) k = m; });
         if (k !== last) { paint(k); last = k; }
+        // fade the menu out before it reaches "More Projects"
+        if (stop) side.classList.toggle('side-gone', stop.getBoundingClientRect().top < side.getBoundingClientRect().bottom + 80);
       };
       spy();
       on(window, 'scroll', spy, { passive: true });
