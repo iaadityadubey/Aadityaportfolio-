@@ -5,8 +5,17 @@
   const D = 1440; // design width
   let ac = null;
 
-  const zoomOf = () => Math.min(1, document.documentElement.clientWidth / D);
-  const setZoom = () => document.documentElement.style.setProperty('--z', zoomOf().toFixed(4));
+  const MOBILE = 900; // at or below this width the case study switches to the fluid phone layout
+  const vw = () => document.documentElement.clientWidth;
+  const zoomOf = () => (vw() <= MOBILE ? 1 : Math.min(1, vw() / D));
+  // fixed-size pieces (charts, read toggle) are scaled to fit the phone width
+  const fit = () => document.querySelectorAll('.csx .m-fit').forEach((e) => {
+    if (vw() > MOBILE) { e.style.zoom = ''; return; }
+    const p = e.parentElement, s = getComputedStyle(p);
+    const avail = p.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    e.style.zoom = Math.min(1, avail / (+e.dataset.w || e.scrollWidth)).toFixed(4);
+  });
+  const setZoom = () => { document.documentElement.style.setProperty('--z', zoomOf().toFixed(4)); fit(); };
   setZoom();
   addEventListener('resize', setZoom);
 
@@ -94,17 +103,20 @@
       if (!plot || plot.classList.contains('cg') || reduce || !('IntersectionObserver' in window)) return;
       const rects = [...plot.querySelectorAll(':scope > div')];
       const items = [];
-      const waffle = rects.filter((r) => r.offsetWidth === 12 && r.offsetHeight === 12);
+      const px = (r, k) => { const m = r.className.match(new RegExp(`(?:^|\\s)${k}-\\[([\\d.]+)px\\]`)); return m ? +m[1] : 0; };
+      const dim = (r) => { const s = px(r, 'size'); return [px(r, 'w') || s, px(r, 'h') || s]; };
+      const waffle = rects.filter((r) => px(r, 'size') === 12);
       rects.forEach((r) => {
-        const w = r.offsetWidth, h = r.offsetHeight, c = r.className;
+        const [w, h] = dim(r), c = r.className;
         if (h <= 1 || w <= 10) return; // axis lines and legend swatches stay put
         if (waffle.includes(r)) return;
         if (/rounded-t/.test(c) || h > w) { r.classList.add('cg-v'); items.push(r); }
         else if (w > h && h >= 20) { r.classList.add('cg-h'); items.push(r); }
       });
-      items.sort((a, b) => a.offsetLeft - b.offsetLeft || a.offsetTop - b.offsetTop);
+      const pos = (r, k) => px(r, k) || 0;
+      items.sort((a, b) => pos(a, 'left') - pos(b, 'left') || pos(a, 'top') - pos(b, 'top'));
       items.forEach((r, k) => r.style.transitionDelay = `${k * 70}ms`);
-      waffle.sort((a, b) => (b.offsetTop - a.offsetTop) || (a.offsetLeft - b.offsetLeft)); // fill from the bottom row up
+      waffle.sort((a, b) => (pos(b, 'top') - pos(a, 'top')) || (pos(a, 'left') - pos(b, 'left'))); // fill from the bottom row up
       waffle.forEach((r, k) => { r.classList.add('cg-w'); r.style.transitionDelay = `${k * 9}ms`; });
       const nums = [...plot.querySelectorAll('p')].map((p) => {
         const m = p.textContent.trim().match(/^([~$₹]?)(\d+(?:\.\d+)?)(%?)$/);
@@ -123,7 +135,7 @@
           if (k < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
-      }, { threshold: 0.45 });
+      }, { threshold: 0.2 });
       io.observe(plot); observers.push(io);
     });
 
@@ -188,6 +200,7 @@
     if (tog) scrollTo(0, tog.getBoundingClientRect().top + scrollY - keep);
     else if (push) scrollTo(0, 0);
     init(document.querySelector('main'), { instant: true });
+    fit();
     preload(sibling());
   }
 
@@ -205,5 +218,6 @@
 
   history.replaceState({ cs: true }, '');
   init(document.querySelector('main'));
+  fit();
   (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => preload(sibling()));
 })();

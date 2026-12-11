@@ -172,3 +172,31 @@ img { display: block; max-width: 100%; }
 .powered .pw.on { color: var(--red); }
 .featured-head a { transition: color .25s ease; }
 .featured-head a:hover, .featured-head a:focus-visible { color: var(--red); }
+
+/* ---------- home hero on phones: real layout instead of the scaled 1440 canvas ---------- */
+body { overflow-x: clip; }
+@media (max-width: 900px) {
+  .track { height: auto !important; display: flex; flex-direction: column; }
+  .track .layer { display: contents; }
+  .hero { order: 1; position: relative; height: auto !important; width: 100%; left: 0; margin: 0; transform: none; padding: 164px 20px 28px; }
+  .hero-inner { position: relative !important; inset: auto !important; top: auto !important; width: auto !important; height: auto !important; transform: none !important;
+    display: grid; grid-template-columns: 1fr auto; align-items: end; row-gap: 22px; }
+  .hero h1 { position: relative; top: auto; left: auto; width: auto; grid-column: 1 / -1; text-align: left;
+    font-size: 15.6vw; line-height: .9; letter-spacing: -0.035em; }
+  .hero .figma { position: absolute; left: auto; right: 0; top: -76px; width: 60px; height: 60px; }
+  .hero .cursor { position: absolute; left: auto; right: 2%; top: calc(15.6vw * 1.55); width: 48px; height: 48px; }
+  .hero .copy { position: static; font-size: 38px; line-height: 1; letter-spacing: -0.02em; }
+  .hero .since { position: static; font-size: 14px; line-height: 1.25; text-align: right; padding-bottom: 4px; }
+  .sticky { order: 2; position: relative !important; top: auto !important; height: auto !important; max-height: none; padding: 8px 20px 0;
+    display: flex; justify-content: center; perspective: 1200px; }
+  .card3d { position: relative; left: auto; bottom: auto; margin: 0; width: min(300px, 78vw); height: auto; aspect-ratio: 400 / 456; }
+  .face { border-radius: 18px; }
+  .intro { order: 3; position: relative; top: auto; left: 0; margin: 0; width: 100%; height: auto; transform: none;
+    padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+  .intro > * { position: static !important; width: auto !important; }
+  .hey { font-size: 52px; line-height: 1; }
+  .p { font-size: 20px; line-height: 1.35; }
+  .resume { order: 5; width: 180px !important; height: 50px; margin-top: 8px; font-size: 18px; }
+  .hero h1 { font-size: min(15.6vw, 120px); }
+  .hero .cursor { right: auto; left: calc(min(15.6vw, 120px) * 5.35); top: calc(min(15.6vw, 120px) * 1.62); }
+}
