@@ -1,93 +1,123 @@
-// Case studies: fade-in blocks, carousels (autoplay), sticky side menu,
-// and instant Full read <-> Quick read switching without a page reload.
+// Case studies (coded from the Figma frames): page scaling, fade-ins, hero carousel,
+// step carousels, sticky side menu with scroll-spy, and instant Full read <-> Quick read switching.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ac = null; // aborts listeners/timers of the current page view
+  const D = 1440; // design width
+  let ac = null;
+
+  const zoomOf = () => Math.min(1, document.documentElement.clientWidth / D);
+  const setZoom = () => document.documentElement.style.setProperty('--z', zoomOf().toFixed(4));
+  setZoom();
+  addEventListener('resize', setZoom);
 
   function init(root, { instant = false } = {}) {
     if (ac) ac.abort();
     ac = new AbortController();
-    const sig = ac.signal;
-    const observers = [], timers = [];
+    const sig = ac.signal, observers = [], timers = [];
     sig.addEventListener('abort', () => { observers.forEach((o) => o.disconnect()); timers.forEach(clearInterval); });
+    const on = (el, ev, fn, o = {}) => el.addEventListener(ev, fn, { signal: sig, ...o });
 
-    // fade-in
-    const tiles = root.querySelectorAll('.reveal');
-    if (instant) {
-      tiles.forEach((t) => { const r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) t.classList.add('in'); });
-    }
+    // fade-in sections
+    const rev = root.querySelectorAll('.reveal');
+    if (instant) rev.forEach((t) => { const r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) t.classList.add('in'); });
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-      tiles.forEach((t) => { if (!t.classList.contains('in')) io.observe(t); });
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
+      rev.forEach((t) => { if (!t.classList.contains('in')) io.observe(t); });
       observers.push(io);
-    } else tiles.forEach((t) => t.classList.add('in'));
+    } else rev.forEach((t) => t.classList.add('in'));
 
-    // carousels
-    root.querySelectorAll('.carousel').forEach((car) => {
-      const n = +car.dataset.count, track = car.querySelector('.car-track'), imgs = [...track.children];
-      const fade = car.classList.contains('car-inner');
-      const btns = [...car.parentElement.querySelectorAll('.car-btn')];
-      let i = 0, timer = null, visible = false, hold = false, x0 = null, moved = false;
+    // hero carousel
+    root.querySelectorAll('[data-hero]').forEach((car) => {
+      const track = car.querySelector('[data-name="Track"]');
+      const slides = [...track.children], n = slides.length;
+      const dots = [...car.querySelectorAll('[data-name="Dots"] > span')];
+      const [dOn, dOff] = JSON.parse(car.dataset.dots || '["",""]');
+      const row = car.previousElementSibling;
+      const btns = row ? [...row.querySelectorAll('[data-act]')] : [];
+      let i = 0, timer = null, visible = false, hold = false, x0 = null;
       const go = (k) => {
         i = (k + n) % n;
-        if (fade) imgs.forEach((im, j) => im.classList.toggle('on', j === i));
-        else track.style.transform = `translateX(${-100 * i}%)`;
-        imgs.forEach((im, j) => { if (Math.abs(j - i) <= 1) im.loading = 'eager'; });
+        track.style.transform = `translateX(${(-100 / n) * i}%)`;
+        dots.forEach((d, j) => { d.className = j === i ? dOn : dOff; });
+        slides.forEach((s, j) => { const im = s.querySelector('img'); if (im && Math.abs(j - i) <= 1) im.loading = 'eager'; s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
       };
       const stop = () => { clearInterval(timer); timer = null; };
-      const start = () => {
-        stop();
-        if (!reduce && visible && !hold && !document.hidden) { timer = setInterval(() => go(i + 1), 4000); timers.push(timer); }
-      };
+      const start = () => { stop(); if (!reduce && visible && !hold && !document.hidden) { timer = setInterval(() => go(i + 1), 4000); timers.push(timer); } };
       go(0);
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }, { threshold: 0.4 });
       io.observe(car); observers.push(io);
-      const on = (el, ev, fn) => el.addEventListener(ev, fn, { signal: sig });
-      btns.forEach((b) => on(b, 'click', (e) => { e.stopPropagation(); go(i + (b.dataset.dir === 'next' ? 1 : -1)); start(); }));
-      if (!fade) on(car, 'click', () => { if (!moved) { go(i + 1); start(); } });
+      btns.forEach((b) => on(b, 'click', () => { go(i + (b.dataset.act === 'next' ? 1 : -1)); start(); }));
       on(car, 'keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); start(); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); start(); }
       });
       on(car, 'mouseenter', () => { hold = true; stop(); });
       on(car, 'mouseleave', () => { hold = false; start(); });
-      on(car, 'pointerdown', (e) => { x0 = e.clientX; moved = false; });
+      on(car, 'pointerdown', (e) => { x0 = e.clientX; });
       on(car, 'pointerup', (e) => {
         if (x0 === null) return;
         const dx = e.clientX - x0; x0 = null;
-        if (Math.abs(dx) > 40) { moved = true; go(i + (dx < 0 ? 1 : -1)); start(); setTimeout(() => (moved = false), 0); }
+        if (Math.abs(dx) > 30) go(i + (dx < 0 ? 1 : -1)); else go(i + 1);
+        start();
       });
       on(document, 'visibilitychange', start);
     });
 
-    // side menu
-    const page = root.querySelector('.cs-page'), nav = root.querySelector('.side');
-    if (page && nav) {
-      const links = [...nav.querySelectorAll('.side-list a')];
-      const docY = (y) => page.getBoundingClientRect().top + scrollY + y * (page.getBoundingClientRect().width / 1440);
-      const setScale = () => document.documentElement.style.setProperty('--s', Math.min(1, innerWidth / 1440).toFixed(3));
-      nav.querySelectorAll('a[data-y]').forEach((a) => a.addEventListener('click', (e) => {
-        e.preventDefault();
-        const y = +a.dataset.y;
-        scrollTo({ top: y === 0 ? 0 : Math.max(0, docY(y) - 110), behavior: 'smooth' });
-      }, { signal: sig }));
-      const spy = () => {
-        const pos = scrollY + 160; let k = 0;
-        links.forEach((a, m) => { if (docY(+a.dataset.y) <= pos) k = m; });
-        links.forEach((a, m) => a.classList.toggle('active', m === k));
-        // like the Figma file: the menu disappears before the footer comes in
-        // gone before "More Projects" (or the footer on pages without it)
-        const navBottom = nav.getBoundingClientRect().bottom;
-        const stopTop = docY(+nav.dataset.stop) - scrollY;
-        const foot = document.querySelector('.footer');
-        const footTop = foot ? foot.getBoundingClientRect().top : Infinity;
-        nav.classList.toggle('side-gone', stopTop < innerHeight * 0.85 || footTop - 220 < navBottom + 60);
+    // step carousels (edge cases, app structure): one slide shown, arrows switch
+    root.querySelectorAll('[data-vcar]').forEach((w) => {
+      const slides = [...w.children], n = slides.length;
+      let i = 0;
+      const go = (k, focus) => {
+        i = (k + n) % n;
+        slides.forEach((s, j) => { s.hidden = j !== i; });
+        if (focus) { const b = slides[i].querySelector(`[data-act="${focus}"]`); if (b) b.focus({ preventScroll: true }); }
       };
-      setScale(); spy();
-      addEventListener('resize', () => { setScale(); spy(); }, { signal: sig });
-      addEventListener('scroll', spy, { passive: true, signal: sig });
+      on(w, 'click', (e) => {
+        const b = e.target.closest('[data-act]');
+        if (!b || !w.contains(b)) return;
+        // keep the controls where they are on screen while the slide height changes
+        const before = b.getBoundingClientRect().top;
+        go(i + (b.dataset.act === 'next' ? 1 : -1), b.dataset.act);
+        const nb = slides[i].querySelector(`[data-act="${b.dataset.act}"]`);
+        if (nb) scrollBy(0, nb.getBoundingClientRect().top - before);
+      });
+      on(w, 'keydown', (e) => {
+        if (e.key === 'ArrowRight') go(i + 1, 'next');
+        if (e.key === 'ArrowLeft') go(i - 1, 'prev');
+      });
+    });
+
+    // side menu: smooth jumps + scroll-spy
+    const side = root.querySelector('nav[data-side]');
+    if (side) {
+      const spec = JSON.parse(side.dataset.side || '{}');
+      const links = [...side.querySelectorAll('a[data-spy]')];
+      const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+      const top = (el) => el.getBoundingClientRect().top + scrollY;
+      const offset = () => 150;
+      side.querySelectorAll('a[href^="#"]').forEach((a) => on(a, 'click', (e) => {
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = id === 'top' ? null : document.getElementById(id);
+        scrollTo({ top: el ? Math.max(0, top(el) - offset()) : 0, behavior: reduce ? 'auto' : 'smooth' });
+      }));
+      const paint = (k) => links.forEach((a, m) => {
+        const st = m === k ? spec.on : spec.off;
+        if (!st) return;
+        a.className = st[0];
+        const p = a.querySelector('p'); if (p && st[1]) p.className = st[1];
+        if (m === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      let last = -1;
+      const spy = () => {
+        const pos = scrollY + offset() + 40; let k = 0;
+        targets.forEach((t, m) => { if (t && top(t) <= pos) k = m; });
+        if (k !== last) { paint(k); last = k; }
+      };
+      spy();
+      on(window, 'scroll', spy, { passive: true });
+      on(window, 'resize', spy);
     }
   }
 
@@ -99,16 +129,12 @@
       .then((html) => new DOMParser().parseFromString(html, 'text/html')).catch((e) => { cache.delete(path); throw e; }));
     return cache.get(path);
   };
-  const sibling = () => {
-    const p = norm(location.href);
-    return p.endsWith('-quick') ? p.slice(0, -6) : p + '-quick';
-  };
+  const sibling = () => { const p = norm(location.href); return p.endsWith('-quick') ? p.slice(0, -6) : p + '-quick'; };
   const preload = (path) => fetchPage(path).then((doc) => {
-    // warm the first image blocks so the switch shows pictures straight away
-    [...doc.querySelectorAll('.tile > img')].slice(0, 4).forEach((im) => { const x = new Image(); x.src = im.getAttribute('src'); });
+    [...doc.querySelectorAll('[data-hero] img')].slice(0, 1).forEach((im) => { const x = new Image(); x.src = im.getAttribute('src'); });
   }).catch(() => {});
 
-  async function swap(path, push, anchor) {
+  async function swap(path, push, keep) {
     let doc;
     try { doc = await fetchPage(path); } catch { location.href = path; return; }
     const main = document.querySelector('main'), next = doc.querySelector('main');
@@ -116,15 +142,9 @@
     main.replaceWith(document.importNode(next, true));
     document.title = doc.title;
     if (push) history.pushState({ cs: true }, '', path);
-    if (anchor) {
-      // keep the read-mode toggle exactly where it was on screen
-      const twin = document.querySelectorAll(`a.hot[aria-label="${anchor.label}"]`)[0];
-      if (twin) {
-        const pageEl = document.querySelector('.cs-page');
-        const docTop = pageEl.getBoundingClientRect().top + scrollY + twin.parentElement.offsetTop + twin.offsetTop;
-        scrollTo(0, docTop - anchor.top);
-      }
-    } else if (push) scrollTo(0, 0);
+    const tog = keep ? document.querySelector('[data-toggle]') : null;
+    if (tog) scrollTo(0, tog.getBoundingClientRect().top + scrollY - keep);
+    else if (push) scrollTo(0, 0);
     init(document.querySelector('main'), { instant: true });
     preload(sibling());
   }
@@ -132,18 +152,14 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a.hot');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    const path = norm(a.href);
-    if (path !== sibling()) return; // only the Full/Quick read switch is instant
     e.preventDefault();
-    const label = a.getAttribute('aria-label');
-    const isToggle = document.querySelectorAll(`a.hot[aria-label="${label}"]`)[0] === a;
-    const pageEl = document.querySelector('.cs-page');
-    swap(path, true, isToggle ? { label, top: pageEl.getBoundingClientRect().top + a.parentElement.offsetTop + a.offsetTop } : null);
+    const path = norm(a.href);
+    if (path === norm(location.href)) return; // already on this read
+    if (path !== sibling()) { location.href = a.href; return; }
+    const tog = a.closest('[data-toggle]');
+    swap(path, true, tog ? tog.getBoundingClientRect().top : null);
   });
-  addEventListener('popstate', () => {
-    const p = norm(location.href);
-    if (/^\/work\/[^/]+$/.test(p)) swap(p, false, null);
-  });
+  addEventListener('popstate', () => { const p = norm(location.href); if (/^\/work\/[^/]+$/.test(p)) swap(p, false, null); });
 
   history.replaceState({ cs: true }, '');
   init(document.querySelector('main'));
