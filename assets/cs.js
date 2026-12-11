@@ -88,6 +88,45 @@
       });
     });
 
+    // charts: bars grow, waffle squares fill in, numbers count up when the chart scrolls into view
+    root.querySelectorAll('[data-name^="Chart · "]').forEach((chart) => {
+      const plot = chart.querySelector('[data-name="Plot"]');
+      if (!plot || plot.classList.contains('cg') || reduce || !('IntersectionObserver' in window)) return;
+      const rects = [...plot.querySelectorAll(':scope > div')];
+      const items = [];
+      const waffle = rects.filter((r) => r.offsetWidth === 12 && r.offsetHeight === 12);
+      rects.forEach((r) => {
+        const w = r.offsetWidth, h = r.offsetHeight, c = r.className;
+        if (h <= 1 || w <= 10) return; // axis lines and legend swatches stay put
+        if (waffle.includes(r)) return;
+        if (/rounded-t/.test(c) || h > w) { r.classList.add('cg-v'); items.push(r); }
+        else if (w > h && h >= 20) { r.classList.add('cg-h'); items.push(r); }
+      });
+      items.sort((a, b) => a.offsetLeft - b.offsetLeft || a.offsetTop - b.offsetTop);
+      items.forEach((r, k) => r.style.transitionDelay = `${k * 70}ms`);
+      waffle.sort((a, b) => (b.offsetTop - a.offsetTop) || (a.offsetLeft - b.offsetLeft)); // fill from the bottom row up
+      waffle.forEach((r, k) => { r.classList.add('cg-w'); r.style.transitionDelay = `${k * 9}ms`; });
+      const nums = [...plot.querySelectorAll('p')].map((p) => {
+        const m = p.textContent.trim().match(/^([~$₹]?)(\d+(?:\.\d+)?)(%?)$/);
+        return m ? { p, pre: m[1], val: +m[2], dec: (m[2].split('.')[1] || '').length, suf: m[3], txt: p.textContent } : null;
+      }).filter(Boolean);
+      nums.forEach((n) => { n.p.textContent = n.pre + (0).toFixed(n.dec) + n.suf; });
+      plot.classList.add('cg');
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        plot.classList.add('cg-in');
+        const t0 = performance.now(), dur = 1200;
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+          nums.forEach((n) => { n.p.textContent = k >= 1 ? n.txt : n.pre + (n.val * ease).toFixed(n.dec) + n.suf; });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: 0.45 });
+      io.observe(plot); observers.push(io);
+    });
+
     // side menu: smooth jumps + scroll-spy
     const side = root.querySelector('nav[data-side]');
     if (side) {
