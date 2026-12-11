@@ -170,3 +170,5 @@ img { display: block; max-width: 100%; }
 .side.side-gone { opacity: 0; visibility: hidden; }
 .powered .pw { transition: color .35s ease; }
 .powered .pw.on { color: var(--red); }
+.featured-head a { transition: color .25s ease; }
+.featured-head a:hover, .featured-head a:focus-visible { color: var(--red); }
