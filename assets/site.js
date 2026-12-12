@@ -11,4 +11,29 @@
       if (href === path || (href === '/work' && path.startsWith('/work'))) a.setAttribute('aria-current', 'page');
     });
   }
+
+  // Featured: Case studies / Blogs tabs (home)
+  const tabs = [...document.querySelectorAll('.ftabs [role="tab"]')];
+  if (tabs.length) {
+    const show = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => {
+        show(t);
+        history.replaceState(null, '', t.id === 'tab-blogs' ? '#blogs' : location.pathname);
+      });
+      t.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (step) { e.preventDefault(); show(tabs[(i + step + tabs.length) % tabs.length], true); }
+      });
+    });
+    if (location.hash === '#blogs') show(document.getElementById('tab-blogs'));
+  }
 })();

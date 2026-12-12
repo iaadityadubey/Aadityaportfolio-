@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6b1b4914">
+<link rel="stylesheet" href="/assets/site.css?v=332c8170">
 
 </head>
 <body class="home">
@@ -55,7 +55,21 @@
 <section class="powered"><p><em>Powered</em> by caffeine, overthinking, and questionable design decisions with an unhealthy obsession for good interfaces.</p></section>
 <section class="featured wrap">
   <div class="featured-head"><h2>Featured<br>Projects</h2><a href="/work">View All Projects</a></div>
-  <div class="grid"><a class="card" href="/work/mcd-india">
+  <div class="ftabs" role="tablist" aria-label="Featured work">
+    <button class="ftab" role="tab" id="tab-cs" aria-selected="true" aria-controls="panel-cs">Case studies</button>
+    <button class="ftab" role="tab" id="tab-blogs" aria-selected="false" aria-controls="panel-blogs" tabindex="-1">Blogs</button>
+  </div>
+  <div class="blogs" id="panel-blogs" role="tabpanel" aria-labelledby="tab-blogs" hidden>
+    <a class="card blog-card" href="https://medium.com/@aadityaadubeyy/spend-with-intent-what-if-paying-on-upi-made-you-pause-just-for-a-second-ce094c8c8b71" target="_blank" rel="noopener">
+      <div class="card-img"><img src="/assets/img/blog-paytm.5f697b34.webp" alt="Paytm Awareness Guard: a ₹1,450 payment screen next to a quick check before paying" width="1180" height="805" loading="lazy"></div>
+      <div class="blog-meta">
+        <span class="blog-tag">Blog · Medium · 8 min read</span>
+        <div class="blog-row"><h3>Spend With Intent: what if paying on UPI made you pause, just for a second?</h3><span class="blog-btn">Read on Medium <span aria-hidden="true">→</span></span></div>
+        <p>A hackathon concept for Paytm: an optional pause before bigger UPI payments.</p>
+      </div>
+    </a>
+  </div>
+  <div class="grid" id="panel-cs" role="tabpanel" aria-labelledby="tab-cs"><a class="card" href="/work/mcd-india">
   <div class="card-img"><img src="/assets/img/card-mcd.4cceea1d.webp" alt="McDonald's India case study cover" width="582" height="402" loading="lazy"></div>
   <h3>McDonald's India</h3><p>Website Revamp</p>
 </a>
@@ -82,7 +96,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=96c06513"></script>
+<script src="/assets/site.js?v=2996a140"></script>
 
 <script src="/assets/hero.js?v=52b9522f"></script>
 </body></html>

@@ -173,6 +173,30 @@ img { display: block; max-width: 100%; }
 .featured-head a { transition: color .25s ease; }
 .featured-head a:hover, .featured-head a:focus-visible { color: var(--red); }
 
+/* ---------- featured: Case studies / Blogs tabs ---------- */
+.featured-head { margin-bottom: 40px; }
+.ftabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 40px; border-radius: 32px; background: #fdeddf; border: 1.5px solid rgba(239, 114, 39, .55); }
+.ftab { font: 600 18px/22px "Archivo", system-ui, sans-serif; letter-spacing: -0.01em; color: #644128; background: transparent; border: 0; border-radius: 28px; padding: 14px 28px; min-width: 170px; cursor: pointer; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.ftab:hover { color: var(--ink); }
+.ftab[aria-selected="true"] { background: #11110f; color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .14); }
+.ftab:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.blogs[hidden], .grid[hidden] { display: none; }
+.blog-card .card-img { aspect-ratio: 1080 / 737; }
+.blog-meta { padding: 21px 0; }
+.blog-tag { display: inline-block; font-size: 15px; font-weight: 500; line-height: 20px; color: #644128; background: #fdeddf; border-radius: 999px; padding: 6px 14px; margin-bottom: 10px; }
+.blog-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.blog-card h3 { margin-top: 0; max-width: 860px; }
+.blog-card p { margin: 6px 0 0; }
+.blog-btn { flex: none; display: inline-flex; gap: 8px; align-items: center; background: #11110f; color: #fff; font-weight: 600; font-size: 16px; line-height: 20px; padding: 14px 22px 14px 24px; border-radius: 999px; transition: background .25s ease; }
+.blog-card:hover .blog-btn, .blog-card:focus-visible .blog-btn { background: var(--red); }
+.blog-card:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; border-radius: 20px; }
+@media (max-width: 760px) {
+  .ftabs { display: flex; }
+  .ftab { flex: 1; min-width: 0; padding: 12px 16px; font-size: 16px; }
+  .blog-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ftab, .blog-btn { transition: none; } }
+
 /* ---------- home hero on phones: real layout instead of the scaled 1440 canvas ---------- */
 body { overflow-x: clip; }
 @media (max-width: 900px) {
