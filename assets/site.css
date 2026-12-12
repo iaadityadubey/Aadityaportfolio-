@@ -181,19 +181,22 @@ img { display: block; max-width: 100%; }
 .ftab[aria-selected="true"] { background: #11110f; color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .14); }
 .ftab:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .blogs[hidden], .grid[hidden] { display: none; }
+.blog-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .blog-card .card-img { aspect-ratio: 1080 / 737; }
-.blog-meta { padding: 21px 0; }
-.blog-tag { display: inline-block; font-size: 15px; font-weight: 500; line-height: 20px; color: #644128; background: #fdeddf; border-radius: 999px; padding: 6px 14px; margin-bottom: 10px; }
-.blog-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.blog-card h3 { margin-top: 0; max-width: 860px; }
-.blog-card p { margin: 6px 0 0; }
+.blog-meta { display: flex; flex-direction: column; align-items: flex-start; }
+.blog-tag { display: inline-block; font-size: 15px; font-weight: 500; line-height: 20px; color: #644128; background: #fdeddf; border-radius: 999px; padding: 6px 14px; margin-bottom: 16px; }
+.blog-card h3 { margin-top: 0; }
+.blog-card p { margin: 12px 0 28px; font-size: 18px; line-height: 1.45; letter-spacing: -0.02em; }
 .blog-btn { flex: none; display: inline-flex; gap: 8px; align-items: center; background: #11110f; color: #fff; font-weight: 600; font-size: 16px; line-height: 20px; padding: 14px 22px 14px 24px; border-radius: 999px; transition: background .25s ease; }
 .blog-card:hover .blog-btn, .blog-card:focus-visible .blog-btn { background: var(--red); }
 .blog-card:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; border-radius: 20px; }
 @media (max-width: 760px) {
   .ftabs { display: flex; }
   .ftab { flex: 1; min-width: 0; padding: 12px 16px; font-size: 16px; }
-  .blog-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+@media (max-width: 900px) {
+  .blog-card { grid-template-columns: 1fr; gap: 20px; }
+  .blog-card p { font-size: 16px; margin: 8px 0 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .ftab, .blog-btn { transition: none; } }
 
