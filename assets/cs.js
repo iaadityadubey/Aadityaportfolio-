@@ -39,7 +39,9 @@
     // hero carousel
     root.querySelectorAll('[data-hero]').forEach((car) => {
       const track = car.querySelector('[data-name="Track"]');
-      const slides = [...track.children], n = slides.length;
+      // only the "Slide N" children are slides; other children are overlays drawn on the track
+      const all = [...track.children], named = all.filter((c) => /^Slide \d+$/.test(c.dataset.name || ''));
+      const slides = named.length ? named : all, n = slides.length;
       const dots = [...car.querySelectorAll('[data-name="Dots"] > span')];
       const [dOn, dOff] = JSON.parse(car.dataset.dots || '["",""]');
       const row = car.previousElementSibling;
@@ -205,7 +207,7 @@
     else if (push) scrollTo(0, 0);
     init(document.querySelector('main'), { instant: true });
     fit();
-    preload(sibling());
+    if (document.querySelector('[data-toggle]')) preload(sibling());
   }
 
   document.addEventListener('click', (e) => {
@@ -223,5 +225,5 @@
   history.replaceState({ cs: true }, '');
   init(document.querySelector('main'));
   fit();
-  (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => preload(sibling()));
+  if (document.querySelector('[data-toggle]')) (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => preload(sibling()));
 })();
