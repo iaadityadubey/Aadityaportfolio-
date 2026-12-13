@@ -44,9 +44,13 @@
       const [dOn, dOff] = JSON.parse(car.dataset.dots || '["",""]');
       const row = car.previousElementSibling;
       const btns = row ? [...row.querySelectorAll('[data-act]')] : [];
+      // a "1 / 5" counter in the caption under the carousel follows the slide
+      const cap = car.nextElementSibling && car.nextElementSibling.dataset.name === 'Caption' ? car.nextElementSibling : null;
+      const counter = cap ? [...cap.querySelectorAll('p')].find((p) => /^\d+\s*\/\s*\d+$/.test(p.textContent.trim())) : null;
       let i = 0, timer = null, visible = false, hold = false, x0 = null;
       const go = (k) => {
         i = (k + n) % n;
+        if (counter) counter.textContent = `${i + 1} / ${n}`;
         track.style.transform = `translateX(${(-100 / n) * i}%)`;
         dots.forEach((d, j) => { d.className = j === i ? dOn : dOff; });
         slides.forEach((s, j) => { const im = s.querySelector('img'); if (im && Math.abs(j - i) <= 1) im.loading = 'eager'; s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
