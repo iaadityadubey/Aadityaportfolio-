@@ -167,13 +167,25 @@
         const p = a.querySelector('p'); if (p && st[1]) p.className = st[1];
         if (m === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
+      // the coloured bar beside the menu slides to the current item
+      const marker = side.querySelector('[data-name="Active marker"]');
+      const place = (k) => {
+        if (!marker || !links[k]) return;
+        const base = marker.offsetParent || side;
+        const r = links[k].getBoundingClientRect(), b = base.getBoundingClientRect();
+        marker.style.top = `${r.top - b.top + (r.height - marker.offsetHeight) / 2}px`;
+      };
+      if (marker) marker.style.transition = reduce ? 'none' : 'top .35s cubic-bezier(.2,.7,.2,1)';
       let last = -1;
       const spy = () => {
         const pos = scrollY + offset() + 40; let k = 0;
         targets.forEach((t, m) => { if (t && top(t) <= pos) k = m; });
-        if (k !== last) { paint(k); last = k; }
-        // fade the menu out before it reaches "More Projects"
-        if (stop) side.classList.toggle('side-gone', stop.getBoundingClientRect().top < side.getBoundingClientRect().bottom + 80);
+        // near the end of the story, light up the last chapter even if it is short
+        const lastT = links.length - 1 - (targets[links.length - 1] === stop ? 1 : 0);
+        if (stop && stop.getBoundingClientRect().top < innerHeight * 0.9 && k < lastT) k = lastT;
+        if (k !== last) { paint(k); place(k); last = k; }
+        // fade the menu out once "More Projects" reaches it
+        if (stop) side.classList.toggle('side-gone', stop.getBoundingClientRect().top < Math.max(...[...side.children].map((c) => c.getBoundingClientRect().bottom)) + 16);
       };
       spy();
       on(window, 'scroll', spy, { passive: true });
