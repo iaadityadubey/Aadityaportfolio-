@@ -53,6 +53,14 @@
       const go = (k) => {
         i = (k + n) % n;
         if (counter) counter.textContent = `${i + 1} / ${n}`;
+        if (cap && cap.dataset.caps) {
+          const t = JSON.parse(cap.dataset.caps)[i], p = cap.querySelector('p'), sp = p && p.querySelectorAll('span');
+          if (t && p) {
+            const cut = t.indexOf(' — ');
+            if (sp && sp.length === 2 && cut > 0) { sp[0].textContent = t.slice(0, cut); sp[1].textContent = t.slice(cut); }
+            else p.textContent = t;
+          }
+        }
         track.style.transform = `translateX(${(-100 / n) * i}%)`;
         dots.forEach((d, j) => { d.className = j === i ? dOn : dOff; });
         slides.forEach((s, j) => { const im = s.querySelector('img'); if (im && Math.abs(j - i) <= 1) im.loading = 'eager'; s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
