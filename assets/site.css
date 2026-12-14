@@ -68,6 +68,8 @@ img { display: block; max-width: 100%; }
 .card:hover .card-img img { transform: scale(1.035); }
 .card h3 { font-weight: 500; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -0.02em; margin-top: 21px; }
 .card p { font-size: 16px; line-height: 1.4; letter-spacing: -0.04em; margin: 5px 0 21px; }
+.card-impact { display: inline-flex; align-items: baseline; gap: 8px; margin: -9px 0 21px; padding: 8px 14px; border-radius: 999px; background: #fdeddf; color: #644128; font-size: 15px; line-height: 20px; letter-spacing: -0.01em; }
+.card-impact b { color: var(--red); font-weight: 700; white-space: nowrap; }
 
 /* ---------- work + contact ---------- */
 .work { padding-top: 190px; padding-bottom: 99px; }
