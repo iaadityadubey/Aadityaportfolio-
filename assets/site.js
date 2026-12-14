@@ -53,4 +53,21 @@
       });
     }));
   }
+  // Nav: invert over dark sections
+  const navEl = document.getElementById('nav');
+  if (navEl) {
+    const darks = () => [...document.querySelectorAll('.powered, .footer, [data-nav-dark]')];
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const n = navEl.getBoundingClientRect();
+      const y = n.top + 30; // middle of the nav's top row
+      const over = darks().some((d) => { const r = d.getBoundingClientRect(); return r.height && r.top <= y && r.bottom >= y; });
+      navEl.classList.toggle('inv', over);
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    check();
+  }
 })();

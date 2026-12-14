@@ -11,7 +11,7 @@ img { display: block; max-width: 100%; }
 /* ---------- nav pill ---------- */
 .nav { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); width: 320px; z-index: 100;
   background: #111; border-radius: 20px; padding: 12px 16px; overflow: hidden;
-  transition: padding .35s cubic-bezier(.2,.8,.2,1); }
+  transition: padding .35s cubic-bezier(.2,.8,.2,1), background .3s ease; }
 .nav-row { display: flex; align-items: center; justify-content: space-between; height: 36px; }
 .nav-logo { color: #faf7f3; text-decoration: none; font-weight: 600; font-size: 22px; letter-spacing: -0.88px; line-height: 30.8px; }
 .nav-btn { width: 44px; height: 36px; border: 0; border-radius: 8px; background: #faf7f3; cursor: pointer; position: relative; }
@@ -25,6 +25,15 @@ img { display: block; max-width: 100%; }
 .nav-links a { background: #faf7f3; color: #111; text-decoration: none; border-radius: 8px; padding: 8px 16px;
   font-weight: 500; font-size: 16px; letter-spacing: -0.32px; line-height: 19.2px; transition: background .2s; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { background: #ffd9d6; }
+/* nav over dark sections: invert */
+.nav-logo, .nav-btn, .nav-btn .dots i, .nav-btn .x { transition: color .3s ease, background .3s ease; }
+.nav.inv { background: #faf7f3; }
+.nav.inv .nav-logo { color: #111; }
+.nav.inv .nav-btn { background: #111; }
+.nav.inv .nav-btn .dots i { background: #faf7f3; }
+.nav.inv .nav-btn .x { color: #faf7f3; }
+.nav.inv .nav-links a { background: #111; color: #faf7f3; }
+.nav.inv .nav-links a:hover, .nav.inv .nav-links a[aria-current="page"] { background: #ffd9d6; color: #111; }
 
 /* ---------- home: hero scroll portrait (1440 design canvas, scaled) ---------- */
 .home main { --z: 1; }
