@@ -180,7 +180,15 @@ img { display: block; max-width: 100%; }
 .ftab:hover { color: var(--ink); }
 .ftab[aria-selected="true"] { background: #11110f; color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .14); }
 .ftab:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.blogs[hidden], .grid[hidden] { display: none; }
+.blogs[hidden], .grid[hidden], .cs-panel[hidden], .grid > .card[hidden] { display: none; }
+.fcats { display: flex; flex-wrap: nowrap; gap: 10px; margin: -12px 0 28px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.fcats::-webkit-scrollbar { display: none; }
+.fcat { flex: none; font: 500 16px/20px "Archivo", system-ui, sans-serif; letter-spacing: -0.01em; color: #644128; background: transparent; border: 1.5px solid rgba(100, 65, 40, .25); border-radius: 999px; padding: 10px 20px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.fcat:hover { border-color: #644128; color: var(--ink); }
+.fcat[aria-pressed="true"] { background: #fdeddf; border-color: rgba(239, 114, 39, .55); color: var(--ink); font-weight: 600; }
+.fcat:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.grid > .card.cat-in { animation: catIn .35s ease both; }
+@keyframes catIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .blogs:not([hidden]) { display: flex; flex-direction: column; gap: 72px; }
 .blog-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .blog-card .card-img { aspect-ratio: 1080 / 737; }
@@ -199,7 +207,7 @@ img { display: block; max-width: 100%; }
   .blog-card { grid-template-columns: 1fr; gap: 20px; }
   .blog-card p { font-size: 16px; margin: 8px 0 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .ftab, .blog-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ftab, .blog-btn, .fcat { transition: none; } .grid > .card.cat-in { animation: none; } }
 
 /* ---------- home hero on phones: real layout instead of the scaled 1440 canvas ---------- */
 body { overflow-x: clip; }
@@ -227,4 +235,8 @@ body { overflow-x: clip; }
   .resume { order: 5; width: 180px !important; height: 50px; margin-top: 8px; font-size: 18px; }
   .hero h1 { font-size: min(15.6vw, 120px); }
   .hero .cursor { right: auto; left: calc(min(15.6vw, 120px) * 5.35); top: calc(min(15.6vw, 120px) * 1.62); }
+}
+@media (max-width: 760px) {
+  .fcats { gap: 6px; margin: -16px 0 24px; overflow: visible; }
+  .fcat { flex: 1 1 auto; min-width: 0; padding: 9px 10px; font-size: 14px; }
 }

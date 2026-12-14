@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=edd978a8">
+<link rel="stylesheet" href="/assets/site.css?v=55233b0b">
 
 </head>
 <body class="home">
@@ -79,22 +79,42 @@
       </div>
     </a>
   </div>
-  <div class="grid" id="panel-cs" role="tabpanel" aria-labelledby="tab-cs"><a class="card" href="/work/bumblebee">
+  <div class="cs-panel" id="panel-cs" role="tabpanel" aria-labelledby="tab-cs">
+  <div class="fcats" role="group" aria-label="Filter case studies by category">
+    <button type="button" class="fcat" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" class="fcat" data-cat="dashboards" aria-pressed="false">Dashboards</button>
+    <button type="button" class="fcat" data-cat="web" aria-pressed="false">Web</button>
+    <button type="button" class="fcat" data-cat="app" aria-pressed="false">App</button>
+  </div>
+  <div class="grid"><a class="card" href="/work/bumblebee" data-cats="web">
   <div class="card-img"><img src="/assets/img/card-bumblebee.f4c7df8d.webp" alt="BumbleBee ByNIVI case study cover" width="582" height="402" loading="lazy"></div>
   <h3>BumbleBee ByNIVI</h3><p>Slimey E-Commerce</p>
 </a>
-<a class="card" href="/work/mcd-birthday">
+<a class="card" href="/work/mcd-birthday" data-cats="web dashboards">
   <div class="card-img"><img src="/assets/img/card-birthday.e8731891.webp" alt="McDonald's India Birthday Party Booking case study cover" width="582" height="402" loading="lazy"></div>
   <h3>Birthday Party Booking</h3><p>McDonald's India · Taking Birthday Bookings Online</p>
 </a>
-<a class="card" href="/work/paytm">
+<a class="card" href="/work/paytm" data-cats="app">
   <div class="card-img"><img src="/assets/img/card-paytm.a8092c00.webp" alt="Paytm: Spend With Intent case study cover" width="582" height="402" loading="lazy"></div>
   <h3>Paytm: Spend With Intent</h3><p>Small moments of awareness into everyday digital payments.</p>
 </a>
-<a class="card" href="/work/mcd-india">
+<a class="card" href="/work/mcd-india" data-cats="web">
   <div class="card-img"><img src="/assets/img/card-mcd.4cceea1d.webp" alt="McDonald's India case study cover" width="582" height="402" loading="lazy"></div>
   <h3>McDonald's India</h3><p>Website Revamp</p>
+</a>
+<a class="card" href="/work/mcd-career-hub" data-cats="dashboards" data-extra hidden>
+  <div class="card-img"><img src="/assets/img/card-careerhub.761ad0c7.webp" alt="McDonald's India Career Hub case study cover" width="582" height="402" loading="lazy"></div>
+  <h3>Career Hub</h3><p>McDonald's India · Home Office Hiring Dashboard</p>
+</a>
+<a class="card" href="/work/mmg-group" data-cats="web" data-extra hidden>
+  <div class="card-img"><img src="/assets/img/card-mmg.e782822b.webp" alt="MM AGARWAL GROUP case study cover" width="582" height="402" loading="lazy"></div>
+  <h3>MM AGARWAL GROUP</h3><p>Reimagining a Brand Portfolio</p>
+</a>
+<a class="card" href="/work/pawfront" data-cats="app" data-extra hidden>
+  <div class="card-img"><img src="/assets/img/card-pawfront.defd1ddc.webp" alt="Pawfront case study cover" width="582" height="402" loading="lazy"></div>
+  <h3>Pawfront</h3><p>Pet-Centric Experience</p>
 </a></div>
+  </div>
 </section>
 </main>
 <footer class="footer">
@@ -106,7 +126,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=2996a140"></script>
+<script src="/assets/site.js?v=0ff109c2"></script>
 
 <script src="/assets/hero.js?v=52b9522f"></script>
 </body></html>

@@ -36,4 +36,20 @@
     });
     if (location.hash === '#blogs') show(document.getElementById('tab-blogs'));
   }
+
+  // Featured: category filter (home)
+  const cats = [...document.querySelectorAll('.fcats .fcat')];
+  if (cats.length) {
+    const cards = [...document.querySelectorAll('#panel-cs .grid > .card')];
+    cats.forEach((b) => b.addEventListener('click', () => {
+      const cat = b.dataset.cat;
+      cats.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => {
+        const show = cat === 'all' ? !c.hasAttribute('data-extra') : (c.dataset.cats || '').split(' ').includes(cat);
+        c.hidden = !show;
+        c.classList.remove('cat-in');
+        if (show) { void c.offsetWidth; c.classList.add('cat-in'); }
+      });
+    }));
+  }
 })();
