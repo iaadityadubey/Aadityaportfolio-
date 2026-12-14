@@ -22,6 +22,7 @@
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
+      const fc = document.querySelector('.fcats'); if (fc) fc.hidden = tab.id === 'tab-blogs';
       if (focus) tab.focus();
     };
     tabs.forEach((t, i) => {

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=55233b0b">
+<link rel="stylesheet" href="/assets/site.css?v=88cf24cd">
 
 </head>
 <body class="home">
@@ -54,7 +54,12 @@
 </section>
 <section class="powered"><p><em>Powered</em> by caffeine, overthinking, and questionable design decisions with an unhealthy obsession for good interfaces.</p></section>
 <section class="featured wrap">
-  <div class="featured-head"><h2>Featured<br>Projects</h2><a href="/work">View All Projects</a></div>
+  <div class="featured-head"><h2>Featured<br>Projects</h2><div class="fhead-right"><div class="fcats" role="group" aria-label="Filter case studies by category">
+    <button type="button" class="fcat" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" class="fcat" data-cat="dashboards" aria-pressed="false">Dashboards</button>
+    <button type="button" class="fcat" data-cat="web" aria-pressed="false">Web</button>
+    <button type="button" class="fcat" data-cat="app" aria-pressed="false">App</button>
+  </div><a href="/work">View All Projects</a></div></div>
   <div class="ftabs" role="tablist" aria-label="Featured work">
     <button class="ftab" role="tab" id="tab-cs" aria-selected="true" aria-controls="panel-cs">Case studies</button>
     <button class="ftab" role="tab" id="tab-blogs" aria-selected="false" aria-controls="panel-blogs" tabindex="-1">Blogs</button>
@@ -80,12 +85,6 @@
     </a>
   </div>
   <div class="cs-panel" id="panel-cs" role="tabpanel" aria-labelledby="tab-cs">
-  <div class="fcats" role="group" aria-label="Filter case studies by category">
-    <button type="button" class="fcat" data-cat="all" aria-pressed="true">All</button>
-    <button type="button" class="fcat" data-cat="dashboards" aria-pressed="false">Dashboards</button>
-    <button type="button" class="fcat" data-cat="web" aria-pressed="false">Web</button>
-    <button type="button" class="fcat" data-cat="app" aria-pressed="false">App</button>
-  </div>
   <div class="grid"><a class="card" href="/work/bumblebee" data-cats="web">
   <div class="card-img"><img src="/assets/img/card-bumblebee.f4c7df8d.webp" alt="BumbleBee ByNIVI case study cover" width="582" height="402" loading="lazy"></div>
   <h3>BumbleBee ByNIVI</h3><p>Slimey E-Commerce</p>
@@ -126,7 +125,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0ff109c2"></script>
+<script src="/assets/site.js?v=ac01f21a"></script>
 
 <script src="/assets/hero.js?v=52b9522f"></script>
 </body></html>
