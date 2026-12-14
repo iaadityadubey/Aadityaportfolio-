@@ -34,6 +34,15 @@
         { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
       rev.forEach((t) => { if (!t.classList.contains('in')) io.observe(t); });
       observers.push(io);
+      // fast scrolls and menu jumps can skip past a block between checks: show anything already reached
+      let busy = false;
+      const sweep = () => {
+        busy = false;
+        root.querySelectorAll('.reveal:not(.in)').forEach((t) => {
+          if (t.getBoundingClientRect().top < innerHeight * 0.94) { t.classList.add('in'); io.unobserve(t); }
+        });
+      };
+      on(window, 'scroll', () => { if (!busy) { busy = true; setTimeout(sweep, 120); } }, { passive: true });
     } else rev.forEach((t) => t.classList.add('in'));
 
     // hero carousel
