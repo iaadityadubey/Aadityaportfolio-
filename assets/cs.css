@@ -85,7 +85,7 @@
 .csx .pb-\[128px\]{padding-bottom:64px!important}
 .csx .pb-\[40px\]{padding-bottom:24px!important}
 .csx .pb-\[80px\]{padding-bottom:40px!important}
-.csx .pl-\[276px\]{padding-left:20px!important}
+.csx .pl-\[276px\]{padding-left:0!important}
 .csx .pr-\[40px\]{padding-right:20px!important}
 .csx .pt-\[128px\]{padding-top:64px!important}
 .csx .pt-\[160px\]{padding-top:80px!important}
@@ -108,4 +108,29 @@
 .csx .text-\[64px\]:not(.m-fit *):not(.m-hscroll *){font-size:36px!important;line-height:1.2!important;white-space:normal!important}
 .csx .text-\[68px\]:not(.m-fit *):not(.m-hscroll *){font-size:38px!important;line-height:1.2!important;white-space:normal!important}
 .csx .text-\[72px\]:not(.m-fit *):not(.m-hscroll *){font-size:40px!important;line-height:1.2!important;white-space:normal!important}
+}
+
+/* phone: let long one-line labels wrap instead of running off the edge */
+@media (max-width: 760px) {
+  .csx .m-wrapok { flex-shrink: 1 !important; min-width: 0 !important; max-width: 100% !important; }
+  .csx [data-name="Controls"] p.m-wrapok, .csx [data-name="Label row"] p.m-wrapok { white-space: normal !important; text-align: center; }
+  .csx [data-name="Label row"] p.m-wrapok { text-align: left; }
+}
+/* keep the opening lines clear of the floating nav */
+@media (max-width: 900px) { .csx-canvas { padding-top: 40px !important; } }
+@media (min-width: 901px) and (max-width: 1300px) { .csx-canvas { padding-top: 48px !important; } }
+/* comparison tables: keep the grid, swipe sideways on phones */
+.csx .m-tscroll { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.csx .m-swipe { font: 500 13px/18px 'Archivo', sans-serif; color: #6b6b6b; margin: 0 0 10px; }
+@media (max-width: 900px) {
+  .csx .m-tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .csx .m-trow { width: max-content !important; min-width: 100% !important; flex-direction: row !important; }
+  .csx .m-trow > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; width: 150px !important; padding-right: 12px; align-self: stretch; }
+  .csx .m-trow > :first-child p { width: auto !important; }
+}
+/* Pawfront mascot grid: three even columns on phones */
+@media (max-width: 900px) {
+  .csx [data-name="Pawfront crew"] > [data-name="Grid"] { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px !important; overflow: visible !important; margin-right: 0 !important; padding-right: 0 !important; }
+  .csx [data-name="Pawfront crew"] [data-name="Pet"] { width: auto !important; height: auto !important; aspect-ratio: 124 / 150; }
+  .csx [data-name="Pawfront crew"] [data-name="Pet"] > * { left: 0 !important; top: 6.67% !important; width: 100% !important; height: 93.33% !important; aspect-ratio: auto !important; }
 }

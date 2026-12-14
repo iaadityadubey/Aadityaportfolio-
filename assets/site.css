@@ -254,3 +254,10 @@ body { overflow-x: clip; }
   .fcats { gap: 6px; margin: 0; overflow: visible; width: 100%; }
   .fcat { flex: 1 1 auto; min-width: 0; padding: 9px 10px; font-size: 14px; }
 }
+
+/* comfortable tap targets on touch screens */
+@media (max-width: 760px) {
+  .mail, .featured-head a { display: inline-block; padding: 10px 0; }
+  .featured-head a { padding-bottom: 6px; }
+  .contact a[href^="http"], .contact a[href^="mailto"] { display: inline-block; padding: 10px 0; }
+}
