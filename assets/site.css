@@ -47,10 +47,10 @@ img { display: block; max-width: 100%; }
   font-weight: 800; font-size: 174px; line-height: 156.6px; letter-spacing: -3.48px; }
 .copy { position: absolute; left: 123px; top: 804px; font-weight: 600; font-size: 68px; line-height: 68px; letter-spacing: -1.36px; }
 .since { position: absolute; right: 138px; top: 856px; font-weight: 600; font-size: 24px; line-height: 28.8px; letter-spacing: -0.96px; }
-.hey { position: absolute; left: 123px; top: 262px; font-weight: 600; font-size: 76px; line-height: 76px; letter-spacing: -1.52px; }
+.hey { position: absolute; left: 123px; top: 274px; font-weight: 600; font-size: 76px; line-height: 76px; letter-spacing: -1.52px; }
 .p { position: absolute; left: 123px; width: 300px; font-weight: 600; font-size: 24px; line-height: 28.8px; letter-spacing: -0.96px; }
 .p em { font-style: normal; color: #ff0000; }
-.p1 { top: 392px; } .p2 { top: 629px; } .p3 { top: 756px; }
+.p1 { top: 424px; } .p2 { top: 652px; } .p3 { top: 794px; }
 .resume { position: absolute; left: 613px; top: 286px; width: 200px; height: 54px; border-radius: 999px; background: #111;
   color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
   transition: transform .2s; }
